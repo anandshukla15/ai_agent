@@ -1,5 +1,8 @@
 package org.example;
 
+import com.google.genai.Client;
+import com.google.genai.types.GenerateContentResponse;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -13,38 +16,52 @@ public class Main {
         //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
         // to see how IntelliJ IDEA suggests fixing it.
 
-        String requestBody = """
-    {
-        "contents": [
-            {
-                "parts": [
-                    {
-                        "text": "Explain Java in one sentence"
-                    }
-                ]
-            }
-        ]
-    }
-    """;
+//        String requestBody = """
+//    {
+//        "contents": [
+//            {
+//                "parts": [
+//                    {
+//                        "text": "Explain Java in one sentence"
+//                    }
+//                ]
+//            }
+//        ]
+//    }
+//    """;
+//
+//        String apikey = System.getenv("GEMINI_API_KEY");
+//
+//        HttpClient httpClient = HttpClient.newHttpClient();
+//
+//        HttpRequest request = HttpRequest.newBuilder()
+//                .uri(URI.create(
+//                        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+//                ))
+//                .header("x-goog-api-key", apikey)
+//                .header("Content-Type", "application/json")
+//                .POST(HttpRequest.BodyPublishers.ofString(requestBody))
+//                .build();
+//
+//        HttpResponse<String> response = httpClient.send(
+//                request,
+//                HttpResponse.BodyHandlers.ofString()
+//        );
+//
+//        System.out.println(response.body());
 
-        String apikey = System.getenv("GEMINI_API_KEY");
 
-        HttpClient httpClient = HttpClient.newHttpClient();
-
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(
-                        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
-                ))
-                .header("x-goog-api-key", apikey)
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(requestBody))
+        Client client = Client.builder()
+                .apiKey(System.getenv("GEMINI_API_KEY"))
                 .build();
 
-        HttpResponse<String> response = httpClient.send(
-                request,
-                HttpResponse.BodyHandlers.ofString()
-        );
+        GenerateContentResponse response =
+                client.models.generateContent(
+                        "gemini-3.5-flash-lite",
+                        "Explain Java in one sentence",
+                        null
+                );
 
-        System.out.println(response.body());
+        System.out.println(response.text());
     }
 }
